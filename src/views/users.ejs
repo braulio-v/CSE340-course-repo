@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+
+<main class="users-page">
+    <h1><%= title %></h1>
+
+    <p>Manage and review the users registered in the system.</p>
+
+    <% if (users.length > 0) { %>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% users.forEach(user => { %>
+                        <tr>
+                            <td><%= user.name %></td>
+                            <td><%= user.email %></td>
+                            <td><%= user.role_name %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    <% } else { %>
+        <p>No registered users found.</p>
+    <% } %>
+
+    <a href="/dashboard">Back to Dashboard</a>
+</main>
+
+<%- include('partials/footer') %>
