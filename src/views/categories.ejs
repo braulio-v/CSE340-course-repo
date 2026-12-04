@@ -7,7 +7,9 @@
             Discover different ways to make a positive impact
             in your community through service and volunteering.
         </p>
-        <a href="/new-category">Create New Category</a>
+        <% if (user && user.role_name === 'admin') { %>
+            <a href="/new-category">Add New Category</a>
+        <% } %>
         <ul>
              <% categories.forEach(category => { %>
 
@@ -16,10 +18,6 @@
                     <%= category.name %>
                 </a>
             </li>
-            <a href="/edit-category/<%= category.category_id %>">
-                    Edit Category
-                </a>
-
             <% }); %>
         </ul>
     </main>
