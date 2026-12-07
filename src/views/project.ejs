@@ -33,6 +33,48 @@
             Edit Project Categories
         </a>
     <% } %>
+    <!-- VOLUNTEER SECTION -->
+<% if (user) { %>
+
+    <section class="volunteer-section">
+
+        <h3>Volunteer for this Project</h3>
+
+        <% if (isVolunteer) { %>
+
+            <p>
+                You are currently volunteering for this project!
+            </p>
+
+            <form
+                action="/project/<%= project.project_id %>/volunteer/remove"
+                method="POST"
+            >
+                <button type="submit">
+                    Remove My Signup
+                </button>
+            </form>
+
+        <% } else { %>
+
+            <p>
+                Interested in helping with this project?
+            </p>
+
+            <form
+                action="/project/<%= project.project_id %>/volunteer"
+                method="POST"
+            >
+                <button type="submit">
+                    Sign Up to Volunteer
+                </button>
+            </form>
+
+        <% } %>
+
+    </section>
+
+<% } %>
 
     <h3>Categories</h3>
 

@@ -368,3 +368,26 @@ DELETE FROM public.users
 WHERE email = 'test@example.com';
 
 SELECT * FROM public.users;
+
+
+-- =========================================
+-- CREATE PROJECT VOLUNTEERS TABLE
+-- =========================================
+
+CREATE TABLE public.project_volunteers (
+    user_id INTEGER NOT NULL,
+    project_id INTEGER NOT NULL,
+    signup_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (user_id, project_id),
+
+    CONSTRAINT fk_project_volunteers_user
+        FOREIGN KEY (user_id)
+        REFERENCES public.users (user_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_project_volunteers_project
+        FOREIGN KEY (project_id)
+        REFERENCES public.service_project (project_id)
+        ON DELETE CASCADE
+);

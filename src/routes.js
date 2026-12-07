@@ -12,7 +12,7 @@ import {
 } from './controllers/users.js';
 import { showHomePage } from './controllers/index.js';
 import { showOrganizationsPage, showOrganizationDetailsPage, showNewOrganizationForm, processNewOrganizationForm, organizationValidation, showEditOrganizationForm, processEditOrganizationForm} from './controllers/organizations.js';
-import { showProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm, projectValidation, showEditProjectForm, processEditProjectForm } from './controllers/projects.js';
+import { showProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm, projectValidation, showEditProjectForm, processEditProjectForm, processVolunteerSignup, processVolunteerRemoval, processDashboardVolunteerRemoval} from './controllers/projects.js';
 import { showCategoriesPage, showCategoryDetailsPage, showAssignCategoriesForm, processAssignCategoriesForm, categoryValidation, showNewCategoryForm, processNewCategoryForm, showEditCategoryForm, processEditCategoryForm} from './controllers/categories.js';
 import { testErrorPage } from './controllers/errors.js';
 
@@ -64,7 +64,30 @@ router.post(
 
 router.get('/projects', showProjectsPage);
 router.get('/project/:id', showProjectDetailsPage);
+// =====================================
+// VOLUNTEER ROUTES
+// =====================================
 
+// Sign up for a project
+router.post(
+    '/project/:id/volunteer',
+    requireLogin,
+    processVolunteerSignup
+);
+
+// Remove yourself from a project details page
+router.post(
+    '/project/:id/volunteer/remove',
+    requireLogin,
+    processVolunteerRemoval
+);
+
+// Remove yourself from a project through the dashboard
+router.post(
+    '/dashboard/volunteer/remove/:id',
+    requireLogin,
+    processDashboardVolunteerRemoval
+);
 // Display the new project form
 router.get(
     '/new-project',

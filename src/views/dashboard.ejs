@@ -9,10 +9,72 @@
     <p>Username: <%= email %></p>
 
     <% if (user && user.role_name === 'admin') { %>
-    <div class="admin-actions">
-        <a href="/users">View Registered Users</a>
-    </div>
+        <div class="admin-actions">
+            <a href="/users">View Registered Users</a>
+        </div>
     <% } %>
+
+    <!-- VOLUNTEER PROJECTS -->
+    <section class="volunteer-dashboard">
+
+        <h2>My Volunteer Projects</h2>
+
+        <% if (volunteerProjects.length > 0) { %>
+
+            <% volunteerProjects.forEach(project => { %>
+
+                <article class="volunteer-project">
+
+                    <h3>
+                        <a href="/project/<%= project.project_id %>">
+                            <%= project.title %>
+                        </a>
+                    </h3>
+
+                    <p>
+                        <strong>Organization:</strong>
+                        <%= project.organization_name %>
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        <%= project.project_date %>
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        <%= project.location %>
+                    </p>
+
+                    <p>
+                        <%= project.description %>
+                    </p>
+
+                    <form
+                        action="/dashboard/volunteer/remove/<%= project.project_id %>"
+                        method="POST"
+                    >
+                        <button type="submit">
+                            Remove My Signup
+                        </button>
+                    </form>
+
+                </article>
+
+            <% }); %>
+
+        <% } else { %>
+
+            <p>
+                You are not volunteering for any projects yet.
+            </p>
+
+            <a href="/projects">Browse Available Projects</a>
+
+        <% } %>
+
+    </section>
+
 </main>
 
 <%- include('partials/footer') %>
